@@ -520,9 +520,11 @@ function markLearned(a,i){
 /* ---------- Plan de hoy ---------- */
 function getPlan(){
   state.plan=state.plan||{};
+  const pl=state.plan, okL=pl.learn&&LEARN[pl.learn[0]]&&LEARN[pl.learn[0]].t[pl.learn[1]];
+  if(pl.date===TODAY&&(!IDEAS.grow[pl.grow]||!IDEAS.health[pl.health]||!okL))state.plan={};
   if(state.plan.date!==TODAY){
     const s=seed(TODAY);
-    state.plan={date:TODAY,grow:s%IDEAS.grow.length,health:(s>>4)%IDEAS.health.length,learn:pickLearn()};
+    state.plan={date:TODAY,grow:s%IDEAS.grow.length,health:(s>>>4)%IDEAS.health.length,learn:pickLearn()};
   }
   return state.plan;
 }
